@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandbox — RiddleQuest | iGuide Interactive Demo</title>
+  <meta name="description" content="iGuide by AdvaitAI — Select a topic and difficulty to instantly generate an engaging learning riddle. Powered by the RiddleQuest pipeline.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sandbox.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+</head>
+<body>
+
+  <!-- ====== Navigation ====== -->
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="use-cases.html" class="nav__brand">
+        <span class="nav__brand-icon">🧩</span>
+        RiddleQuest
+      </a>
+      <div class="nav__links">
+        <a href="use-cases.html" class="nav__link">Use Cases</a>
+        <a href="benchmark.html" class="nav__link">Benchmark</a>
+        <a href="publications.html" class="nav__link">Publications</a>
+        <a href="sandbox.html" class="nav__link active">Sandbox</a>
+        <a href="https://github.com/niharikasriparasa/RiddleQuest" target="_blank" rel="noopener" class="nav__cta">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <button class="nav__hamburger" id="hamburger-btn" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobile-menu">
+      <a href="use-cases.html" class="nav__link">Use Cases</a>
+      <a href="benchmark.html" class="nav__link">Benchmark</a>
+      <a href="publications.html" class="nav__link">Publications</a>
+      <a href="sandbox.html" class="nav__link active">Sandbox</a>
+    </div>
+  </nav>
+
+  <!-- ====== iGuide Hero ====== -->
+  <section class="section section--hero" id="hero">
+    <div class="container">
+      <div class="fade-in" style="text-align: center; max-width: 640px; margin: 0 auto;">
+        <div class="iguide-badge">POWERED BY ADVAITAI</div>
+        <h1 class="iguide-title">iGuide</h1>
+        <div class="iguide-divider"></div>
+        <p class="section__subtitle" style="text-align: center; margin: 0 auto;">
+          Select a topic and difficulty to instantly generate an engaging learning riddle for your students.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Live iGuide Sandbox (iframe) ====== -->
+  <section class="section section--alt" style="padding-top: 0;" id="sandbox-app">
+    <div class="container" style="max-width: 1000px;">
+      <div class="fade-in iframe-wrapper" style="border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-xl); height: 750px; background: var(--white); position: relative;">
+        <!-- Loading state underlying the iframe -->
+        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 0; color: var(--gray-400);">
+          <div class="iguide-badge" style="filter: grayscale(1); opacity: 0.5;">Connecting</div>
+          <span style="font-size: 0.8125rem; margin-top: 12px; font-family: var(--font-mono);">Connecting to generation pipeline...</span>
+        </div>
+        <iframe src="http://151.185.42.38/" style="position: relative; z-index: 1; width: 100%; height: 100%; border: none; background: transparent;" title="RiddleQuest Live Interactive Demo"></iframe>
+      </div>
+
+      <div class="fade-in" style="text-align: center; margin-top: var(--space-2xl);">
+        <p style="font-size: 0.8125rem; color: var(--gray-500); line-height: 1.6;">
+          This live interface connects directly to the <a href="https://github.com/niharikasriparasa/RiddleQuest" target="_blank" rel="noopener" class="accent" style="text-decoration:none;">RiddleQuest</a> pipeline hosted at <code style="font-family:var(--font-mono); font-size:0.75rem; background:var(--gray-100); padding:2px 6px; border-radius:4px;">151.185.42.38</code>.<br>
+          Select a topic and difficulty to trigger real-time semantic mapping and generation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Architecture ====== -->
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom: var(--space-3xl);">
+        <div class="section__label">Architecture</div>
+        <h2 class="section__title">Riddle Generation <span class="accent">Pipeline</span></h2>
+        <p class="section__subtitle">
+          The four-stage pipeline from the repository. Each stage produces intermediate JSON output.
+        </p>
+      </div>
+      <div class="fade-in" style="text-align: center;">
+        <img src="assets/pipeline.png" alt="RiddleQuest Pipeline: Triples Creator → Semantic Mapper → Stylized Generator → Validator"
+             style="max-width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-md);">
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Quick Start ====== -->
+  <section class="section section--alt" id="quick-start">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom: var(--space-3xl);">
+        <div class="section__label">Quick Start</div>
+        <h2 class="section__title">Run the Real <span class="accent">Pipeline</span></h2>
+        <p class="section__subtitle">
+          Clone the repository and run the full Python pipeline locally.
+        </p>
+      </div>
+
+      <div class="sandbox__quickstart fade-in">
+        <div class="code-block">
+          <div class="code-block__header">
+            <span class="code-block__dot code-block__dot--red"></span>
+            <span class="code-block__dot code-block__dot--yellow"></span>
+            <span class="code-block__dot code-block__dot--green"></span>
+            <span style="margin-left: auto; font-size: 0.6875rem; color: #6b7280;">terminal</span>
+          </div>
+          <div class="code-block__body">
+<span class="comment"># Clone the repository</span><br>
+$ <span class="keyword">git clone</span> <span class="string">https://github.com/niharikasriparasa/RiddleQuest.git</span><br>
+$ <span class="keyword">cd</span> RiddleQuest<br>
+<br>
+<span class="comment"># Install dependencies</span><br>
+$ <span class="keyword">pip install</span> -r requirements.txt<br>
+<br>
+<span class="comment"># Run the interactive pipeline (main.py)</span><br>
+$ <span class="keyword">python</span> main.py<br>
+<br>
+<span class="comment"># Or run individual stages</span><br>
+$ <span class="keyword">python</span> src/generator.py    <span class="comment"># Generate riddles</span><br>
+$ <span class="keyword">python</span> src/validator.py    <span class="comment"># Validate with lookup</span><br>
+$ <span class="keyword">python</span> src/pipeline.py     <span class="comment"># Full pipeline</span><br>
+$ <span class="keyword">python</span> src/visualize.py    <span class="comment"># t-SNE + similarity plots</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA ====== -->
+  <section class="section cta-section" id="cta">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="cta-section__title">Run the Full <span class="accent">Python Pipeline</span></h2>
+        <p class="cta-section__desc">
+          This sandbox demos the logic client-side. For the real pipeline with sentence-transformer
+          embeddings and KNN classification, clone the repo.
+        </p>
+        <div class="cta-section__actions">
+          <a href="https://github.com/niharikasriparasa/RiddleQuest" target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+            Clone Repository
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+          <a href="benchmark.html" class="btn btn--secondary btn--lg">View Benchmarks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__brand-name">🧩 RiddleQuest</div>
+          <p class="footer__brand-desc">End-to-end pipeline for automated riddle generation from structured knowledge graphs.</p>
+        </div>
+        <div class="footer__group">
+          <div class="footer__heading">Product</div>
+          <a href="use-cases.html" class="footer__link">Use Cases</a>
+          <a href="benchmark.html" class="footer__link">Benchmark</a>
+          <a href="sandbox.html" class="footer__link">Sandbox</a>
+          <a href="publications.html" class="footer__link">Publications</a>
+        </div>
+        <div class="footer__group">
+          <div class="footer__heading">Resources</div>
+          <a href="https://github.com/niharikasriparasa/RiddleQuest" target="_blank" rel="noopener" class="footer__link">GitHub</a>
+          <a href="https://github.com/niharikasriparasa/RiddleQuest/blob/main/README.md" target="_blank" rel="noopener" class="footer__link">Documentation</a>
+          <a href="https://github.com/niharikasriparasa/RiddleQuest/blob/main/LICENSE" target="_blank" rel="noopener" class="footer__link">License (AGPL-3.0)</a>
+        </div>
+        <div class="footer__group">
+          <div class="footer__heading">Connect</div>
+          <a href="https://www.advaita1.com" target="_blank" rel="noopener" class="footer__link">AdvaitAI</a>
+          <a href="https://github.com/niharikasriparasa" target="_blank" rel="noopener" class="footer__link">Niharika Sri Parasa</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2024 RiddleQuest — AdvaitAI</span>
+        <span>Published at ACL Workshop on Educational NLP, 2022</span>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

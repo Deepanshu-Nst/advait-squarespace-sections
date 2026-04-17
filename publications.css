@@ -1,0 +1,221 @@
+/* ============================================================
+   PUBLICATIONS PAGE
+   ============================================================ */
+
+/* Featured paper */
+.pub-featured {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) ease;
+}
+
+.pub-featured:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.pub-featured__badge {
+  grid-column: 1 / -1;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: var(--blue-50);
+  padding: 10px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pub-featured__content {
+  padding: 28px;
+}
+
+.pub-featured__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pub-featured__venue {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pub-featured__year {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--blue-50);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.pub-featured__title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.pub-featured__authors {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.pub-featured__abstract {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+
+.pub-featured__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.pub-tag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--gray-100);
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+}
+
+.pub-featured__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Sidebar */
+.pub-featured__sidebar {
+  background: var(--gray-50);
+  border-left: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pub-sidebar-block {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.pub-sidebar-block:last-child { border-bottom: none; }
+
+.pub-sidebar-block__label {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.pub-sidebar-block__value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+/* BibTeX */
+.pub-bibtex {
+  max-width: 720px;
+}
+
+.pub-copy-btn {
+  margin-top: 12px;
+}
+
+/* Related topics */
+.pub-topics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.pub-topic {
+  display: flex;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.pub-topic:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.pub-topic__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--gray-50);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.pub-topic:hover .pub-topic__icon {
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+}
+
+.pub-topic__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 3px;
+}
+
+.pub-topic__desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .pub-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-featured__sidebar {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pub-sidebar-block {
+    border-bottom: none;
+    padding: 8px 0;
+  }
+
+  .pub-topics {
+    grid-template-columns: 1fr;
+  }
+}

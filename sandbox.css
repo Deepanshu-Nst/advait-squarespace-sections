@@ -1,0 +1,68 @@
+/* ============================================================
+   SANDBOX PAGE — iGuide Style
+   Matches the original iGuide app at 151.185.42.38
+   ============================================================ */
+
+/* iGuide branding */
+.iguide-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #c9a012, #d4a918);
+  color: var(--white);
+  font-size: 0.5625rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 5px 16px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.iguide-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #c49a1a;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+}
+
+.iguide-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--border);
+  margin: 12px auto 16px;
+}
+
+
+
+/* Quickstart */
+.sandbox__quickstart {
+  max-width: 700px;
+}
+
+/* Triple data cards */
+.sandbox__triples {
+  margin-top: 10px;
+}
+
+.sandbox__triple {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--gray-100);
+  line-height: 1.55;
+}
+
+.sandbox__triple:last-child { border-bottom: none; }
+
+.sandbox__triple strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .iguide-title { font-size: 2rem; }
+  .iframe-wrapper { height: 600px; }
+}

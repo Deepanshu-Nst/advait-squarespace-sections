@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RiddleQuest — AdvaitAI Knowledge Automation Platform</title>
+  <meta name="description" content="RiddleQuest by AdvaitAI automates the transformation of structured knowledge into intelligent, adaptive assessments — at enterprise scale.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="use-cases.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+</head>
+<body>
+
+  <!-- ====== Navigation ====== -->
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="use-cases.html" class="nav__brand">
+        <span class="nav__brand-icon">🧩</span>
+        RiddleQuest
+      </a>
+      <div class="nav__links">
+        <a href="use-cases.html" class="nav__link active">Use Cases</a>
+        <a href="benchmark.html" class="nav__link">Benchmark</a>
+        <a href="publications.html" class="nav__link">Publications</a>
+        <a href="sandbox.html" class="nav__link">Sandbox</a>
+        <a href="https://github.com/niharikasriparasa/RiddleQuest" target="_blank" rel="noopener" class="nav__cta">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <button class="nav__hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobile-menu">
+      <a href="use-cases.html" class="nav__link active">Use Cases</a>
+      <a href="benchmark.html" class="nav__link">Benchmark</a>
+      <a href="publications.html" class="nav__link">Publications</a>
+      <a href="sandbox.html" class="nav__link">Sandbox</a>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="section section--hero" id="hero">
+    <div class="container">
+      <div class="hero__content">
+        <div class="fade-in">
+          <div class="hero__eyebrow">
+            <span>AdvaitAI · Knowledge Automation</span>
+          </div>
+
+          <h1 class="hero__heading">
+            Turn Any Knowledge Base Into
+            <span class="hero__heading-accent">Intelligent Assessments</span>
+          </h1>
+
+          <p class="hero__desc">
+            RiddleQuest automates the end-to-end creation of adaptive riddles, quizzes, and learning content
+            — from your raw structured data to a deployed product, without human bottlenecks.
+          </p>
+
+          <div class="hero__actions">
+            <a href="sandbox.html" class="btn btn--primary btn--lg" id="hero-sandbox-btn">
+              Try iGuide
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="benchmark.html" class="btn btn--secondary btn--lg" id="hero-benchmark-btn">
+              View Performance
+            </a>
+          </div>
+
+          <div class="hero__trust">
+            <span class="badge badge--open-source">✦ Open Source</span>
+            <span class="badge badge--paper">📄 ACL 2022</span>
+            <span class="badge badge--license">⚖ AGPL-3.0</span>
+          </div>
+        </div>
+
+        <div class="hero__visual fade-in-right">
+          <!-- Animated pipeline mini-preview -->
+          <div class="hero__pipeline-card" id="hero-pipeline">
+            <div class="hero__pipeline-label">Live Pipeline</div>
+            <div class="hero__pipeline-steps">
+              <div class="hps hps--active" id="hps-1">
+                <div class="hps__dot"></div>
+                <div class="hps__content">
+                  <div class="hps__name">Knowledge Ingestion</div>
+                  <div class="hps__val" id="hps-val-1">concept: Photosynthesis</div>
+                </div>
+              </div>
+              <div class="hps__connector"><div class="hps__line" id="hps-line-1"></div></div>
+              <div class="hps hps--idle" id="hps-2">
+                <div class="hps__dot"></div>
+                <div class="hps__content">
+                  <div class="hps__name">Semantic Classification</div>
+                  <div class="hps__val" id="hps-val-2">similarity: 0.87</div>
+                </div>
+              </div>
+              <div class="hps__connector"><div class="hps__line" id="hps-line-2"></div></div>
+              <div class="hps hps--idle" id="hps-3">
+                <div class="hps__dot"></div>
+                <div class="hps__content">
+                  <div class="hps__name">Content Generation</div>
+                  <div class="hps__val" id="hps-val-3">mode: adaptive</div>
+                </div>
+              </div>
+              <div class="hps__connector"><div class="hps__line" id="hps-line-3"></div></div>
+              <div class="hps hps--idle" id="hps-4">
+                <div class="hps__dot"></div>
+                <div class="hps__content">
+                  <div class="hps__name">Quality Validation</div>
+                  <div class="hps__val" id="hps-val-4">score: —</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero__pipeline-output" id="hps-output">
+              <span style="color:var(--gray-400);">Running pipeline…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STATS ====== -->
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-item fade-in">
+          <div class="stat-item__num" data-count="12">0</div>
+          <div class="stat-item__label">Domains Supported</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item fade-in">
+          <div class="stat-item__num" data-count="240">0</div>
+          <div class="stat-item__label">Structured Concepts</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item fade-in">
+          <div class="stat-item__num">3</div>
+          <div class="stat-item__label">Difficulty Levels</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item fade-in">
+          <div class="stat-item__num">100%</div>
+          <div class="stat-item__label">Automated Pipeline</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item fade-in">
+          <div class="stat-item__num">ACL</div>
+          <div class="stat-item__label">Peer Reviewed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== USE CASES — Image-Backed Hover Cards ====== -->
+  <section class="section" id="use-cases">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom: var(--space-2xl);">
+        <div class="section__label">Use Cases</div>
+        <h2 class="section__title">Built for Teams That <span class="accent">Scale Knowledge</span></h2>
+        <p class="section__subtitle">
+          From EdTech startups to Fortune 500 L&D teams — RiddleQuest adapts to your knowledge delivery needs.
+        </p>
+      </div>
+
+      <div class="uc-grid stagger">
+        <!-- Card 1 -->
+        <a href="sandbox.html" class="uc-card" style="--card-img: url(assets/card_education.jpg);" id="uc-card-1">
+          <div class="uc-card__overlay"></div>
+          <div class="uc-card__body">
+            <div class="uc-card__front">
+              <div class="uc-card__icon">🎓</div>
+              <div class="uc-card__tag">K-12 &amp; Higher Ed</div>
+              <h3 class="uc-card__title">Adaptive Learning Platforms</h3>
+            </div>
+            <div class="uc-card__reveal">
+              <p class="uc-card__desc">Generate topic-specific riddles and formative assessments automatically from any curriculum. Reduce teacher prep time by 70% while improving student engagement through intelligent, difficulty-calibrated content.</p>
+              <span class="uc-card__cta">Explore →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="sandbox.html" class="uc-card" style="--card-img: url(assets/card_enterprise.jpg);" id="uc-card-2">
+          <div class="uc-card__overlay"></div>
+          <div class="uc-card__body">
+            <div class="uc-card__front">
+              <div class="uc-card__icon">🏢</div>
+              <div class="uc-card__tag">Corporate L&amp;D</div>
+              <h3 class="uc-card__title">Employee Training at Scale</h3>
+            </div>
+            <div class="uc-card__reveal">
+              <p class="uc-card__desc">Transform compliance documents, product manuals, and SOPs into interactive knowledge checks. Deploy across thousands of employees without additional authoring resources — fully automated, always current.</p>
+              <span class="uc-card__cta">Explore →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="sandbox.html" class="uc-card" style="--card-img: url(assets/card_neural.jpg);" id="uc-card-3">
+          <div class="uc-card__overlay"></div>
+          <div class="uc-card__body">
+            <div class="uc-card__front">
+              <div class="uc-card__icon">🤖</div>
+              <div class="uc-card__tag">Conversational AI</div>
+              <h3 class="uc-card__title">Intelligent Tutoring Systems</h3>
+            </div>
+            <div class="uc-card__reveal">
+              <p class="uc-card__desc">Power Socratic dialogue in AI tutors with contextually relevant question generation. Our pipeline produces semantically validated challenges that guide learners through reasoning — not just recall.</p>
+              <span class="uc-card__cta">Explore →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="sandbox.html" class="uc-card" style="--card-img: url(assets/card_research.jpg);" id="uc-card-4">
+          <div class="uc-card__overlay"></div>
+          <div class="uc-card__body">
+            <div class="uc-card__front">
+              <div class="uc-card__icon">🔬</div>
+              <div class="uc-card__tag">NLP Research</div>
+              <h3 class="uc-card__title">Commonsense Reasoning Benchmarks</h3>
+            </div>
+            <div class="uc-card__reveal">
+              <p class="uc-card__desc">Generate controlled, schema-grounded evaluation sets for commonsense reasoning tasks. RiddleQuest's triple-based approach produces reproducible, difficulty-stratified test items for NLP model evaluation.</p>
+              <span class="uc-card__cta">Explore →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="sandbox.html" class="uc-card" style="--card-img: url(assets/card_data.jpg);" id="uc-card-5">
+          <div class="uc-card__overlay"></div>
+          <div class="uc-card__body">
+            <div class="uc-card__front">
+              <div class="uc-card__icon">📊</div>
+              <div class="uc-card__tag">Healthcare &amp; Life Sciences</div>
+              <h3 class="uc-card__title">Clinical Knowledge Assessments</h3>
+            </div>
+            <div class="uc-card__reveal">
+              <p class="uc-card__desc">Rapidly build CME quizzes, medical terminology assessments, and procedural knowledge checks from clinical literature. Backed by semantic validation to ensure clinical accuracy in every generated item.</p>
+              <span class="uc-card__cta">Explore →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="sandbox.html" class="uc-card" style="--card-img: url(assets/card_enterprise.jpg);" id="uc-card-6">
+          <div class="uc-card__overlay" style="background: linear-gradient(to top, rgba(120,40,200,0.85) 0%, rgba(20,10,40,0.5) 70%, transparent);"></div>
+          <div class="uc-card__body">
+            <div class="uc-card__front">
+              <div class="uc-card__icon">📰</div>
+              <div class="uc-card__tag">Media &amp; Publishing</div>
+              <h3 class="uc-card__title">Interactive Content at Volume</h3>
+            </div>
+            <div class="uc-card__reveal">
+              <p class="uc-card__desc">Turn editorial content into engagement-driving interactive formats — quizzes, riddles, and knowledge games. Integrate with CMS APIs to automate production for every article, report, or briefing published.</p>
+              <span class="uc-card__cta">Explore →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PIPELINE — Animated ====== -->
+  <section class="section section--alt" id="pipeline">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom: var(--space-2xl);">
+        <div class="section__label">How It Works</div>
+        <h2 class="section__title">The RiddleQuest <span class="accent">Automation Pipeline</span></h2>
+        <p class="section__subtitle">
+          Four intelligent stages — from raw knowledge to a validated, deployable assessment — fully automated.
+        </p>
+      </div>
+
+      <div class="pipeline-showcase fade-in">
+        <!-- Animated stages -->
+        <div class="pipeline-stages" id="pipeline-stages">
+          <div class="ps-stage ps-stage--active" id="ps-1" data-step="0">
+            <div class="ps-stage__ring"></div>
+            <div class="ps-stage__icon">📥</div>
+            <div class="ps-stage__num">01</div>
+            <div class="ps-stage__title">Knowledge Ingestion</div>
+            <div class="ps-stage__sub">Structured data extraction</div>
+          </div>
+
+          <div class="ps-connector">
+            <div class="ps-connector__track">
+              <div class="ps-connector__fill" id="ps-fill-1"></div>
+            </div>
+          </div>
+
+          <div class="ps-stage ps-stage--idle" id="ps-2" data-step="1">
+            <div class="ps-stage__ring"></div>
+            <div class="ps-stage__icon">🧠</div>
+            <div class="ps-stage__num">02</div>
+            <div class="ps-stage__title">Semantic Mapping</div>
+            <div class="ps-stage__sub">Embedding & classification</div>
+          </div>
+
+          <div class="ps-connector">
+            <div class="ps-connector__track">
+              <div class="ps-connector__fill" id="ps-fill-2"></div>
+            </div>
+          </div>
+
+          <div class="ps-stage ps-stage--idle" id="ps-3" data-step="2">
+            <div class="ps-stage__ring"></div>
+            <div class="ps-stage__icon">✍️</div>
+            <div class="ps-stage__num">03</div>
+            <div class="ps-stage__title">Intelligent Generation</div>
+            <div class="ps-stage__sub">Adaptive content synthesis</div>
+          </div>
+
+          <div class="ps-connector">
+            <div class="ps-connector__track">
+              <div class="ps-connector__fill" id="ps-fill-3"></div>
+            </div>
+          </div>
+
+          <div class="ps-stage ps-stage--idle" id="ps-4" data-step="3">
+            <div class="ps-stage__ring"></div>
+            <div class="ps-stage__icon">✅</div>
+            <div class="ps-stage__num">04</div>
+            <div class="ps-stage__title">Quality Validation</div>
+            <div class="ps-stage__sub">Accuracy & scoring</div>
+          </div>
+        </div>
+
+        <!-- Output preview panel -->
+        <div class="pipeline-output-panel" id="pipeline-panel">
+          <div class="pipeline-panel__header">
+            <div class="pipeline-panel__status">
+              <span class="pipeline-panel__dot"></span>
+              <span id="pipeline-panel-stage">Knowledge Ingestion</span>
+            </div>
+            <span class="pipeline-panel__badge" id="pipeline-panel-badge">Step 1 / 4</span>
+          </div>
+          <div class="pipeline-panel__body" id="pipeline-panel-body">
+            <div class="pipeline-panel__item">
+              <span class="pipeline-panel__key">Concept</span>
+              <span class="pipeline-panel__val" id="pp-concept">Photosynthesis</span>
+            </div>
+            <div class="pipeline-panel__item">
+              <span class="pipeline-panel__key">Source</span>
+              <span class="pipeline-panel__val">Knowledge Graph</span>
+            </div>
+            <div class="pipeline-panel__item">
+              <span class="pipeline-panel__key">Facts Extracted</span>
+              <span class="pipeline-panel__val" id="pp-facts">8 key triples</span>
+            </div>
+            <div class="pipeline-panel__item">
+              <span class="pipeline-panel__key">Status</span>
+              <span class="pipeline-panel__val pipeline-panel__val--green" id="pp-status">✓ Ready</span>
+            </div>
+          </div>
+          <div class="pipeline-panel__progress">
+            <div class="pipeline-panel__progress-bar" id="pipeline-progress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INDUSTRY — Image-Backed Cards ====== -->
+  <section class="section" id="industry">
+    <div class="container">
+      <div class="fade-in" style="margin-bottom: var(--space-2xl);">
+        <div class="section__label">Industry Impact</div>
+        <h2 class="section__title">Proven Value Across <span class="accent">Every Sector</span></h2>
+        <p class="section__subtitle">
+          RiddleQuest delivers measurable outcomes for organizations that need intelligent content at scale.
+        </p>
+      </div>
+
+      <div class="industry-grid stagger">
+        <div class="ic-card" style="--card-img: url(assets/card_education.jpg);" id="ic-1">
+          <div class="ic-card__overlay"></div>
+          <div class="ic-card__body">
+            <div class="ic-card__front">
+              <div class="ic-card__icon">🎓</div>
+              <h3 class="ic-card__title">Education Technology</h3>
+              <div class="ic-card__metrics">
+                <div class="ic-card__metric"><span class="ic-card__metric-val">3×</span><span class="ic-card__metric-label">Content Output</span></div>
+                <div class="ic-card__metric"><span class="ic-card__metric-val">40%</span><span class="ic-card__metric-label">Retention Lift</span></div>
+              </div>
+            </div>
+            <div class="ic-card__reveal">
+              <p>Replace costly human question authoring with fully automated, curriculum-aligned content generation. RiddleQuest produces validated, difficulty-calibrated assessments across any subject domain in real time.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ic-card" style="--card-img: url(assets/card_enterprise.jpg);" id="ic-2">
+          <div class="ic-card__overlay" style="background: linear-gradient(to top, rgba(10,20,40,0.92) 0%, rgba(10,20,60,0.5) 60%, transparent);"></div>
+          <div class="ic-card__body">
+            <div class="ic-card__front">
+              <div class="ic-card__icon">🏢</div>
+              <h3 class="ic-card__title">Enterprise Training</h3>
+              <div class="ic-card__metrics">
+                <div class="ic-card__metric"><span class="ic-card__metric-val">70%</span><span class="ic-card__metric-label">Faster Authoring</span></div>
+                <div class="ic-card__metric"><span class="ic-card__metric-val">5×</span><span class="ic-card__metric-label">Scale Factor</span></div>
+              </div>
+            </div>
+            <div class="ic-card__reveal">
+              <p>Automate the conversion of compliance documentation, product knowledge, and procedures into interactive assessment modules. Deploy organization-wide without scaling your content team.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ic-card" style="--card-img: url(assets/card_data.jpg);" id="ic-3">
+          <div class="ic-card__overlay" style="background: linear-gradient(to top, rgba(5,40,20,0.92) 0%, rgba(5,40,20,0.5) 60%, transparent);"></div>
+          <div class="ic-card__body">
+            <div class="ic-card__front">
+              <div class="ic-card__icon">🏥</div>
+              <h3 class="ic-card__title">Healthcare &amp; Life Sciences</h3>
+              <div class="ic-card__metrics">
+                <div class="ic-card__metric"><span class="ic-card__metric-val">98%</span><span class="ic-card__metric-label">Accuracy Rate</span></div>
+                <div class="ic-card__metric"><span class="ic-card__metric-val">Real-time</span><span class="ic-card__metric-label">Updates</span></div>
+              </div>
+            </div>
+            <div class="ic-card__reveal">
+              <p>Generate clinically validated knowledge assessments directly from medical literature and treatment guidelines. Support CME certification, onboarding, and continuous competency tracking.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ic-card" style="--card-img: url(assets/card_research.jpg);" id="ic-4">
+          <div class="ic-card__overlay" style="background: linear-gradient(to top, rgba(40,10,80,0.92) 0%, rgba(40,10,80,0.5) 60%, transparent);"></div>
+          <div class="ic-card__body">
+            <div class="ic-card__front">
+              <div class="ic-card__icon">🔬</div>
+              <h3 class="ic-card__title">AI Research &amp; Academia</h3>
+              <div class="ic-card__metrics">
+                <div class="ic-card__metric"><span class="ic-card__metric-val">ACL</span><span class="ic-card__metric-label">Published</span></div>
+                <div class="ic-card__metric"><span class="ic-card__metric-val">Open</span><span class="ic-card__metric-label">Source</span></div>
+              </div>
+            </div>
+            <div class="ic-card__reveal">
+              <p>A peer-reviewed, reproducible framework for commonsense reasoning benchmark generation. Deploy it as a research tool or build proprietary evaluation datasets on top of the open-source engine.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FROM KNOWLEDGE TO ANSWER ====== -->
+  <section class="section section--alt" id="how-it-works">
+    <div class="container">
+      <div class="example-section">
+        <!-- Left: Clean 3-step visual -->
+        <div class="fade-in-left">
+          <div class="section__label">The Intelligence Layer</div>
+          <h2 class="section__title" style="font-size: clamp(1.5rem,3vw,2rem);">From Raw Knowledge<br>to a <span class="accent">Validated Answer</span></h2>
+          <p class="section__subtitle" style="margin-bottom: var(--space-xl);">
+            Three transformation stages that make RiddleQuest different from template-based content tools.
+          </p>
+
+          <div class="knowledge-steps">
+            <div class="ks-step">
+              <div class="ks-step__num">1</div>
+              <div>
+                <div class="ks-step__title">Structured Ingestion</div>
+                <div class="ks-step__desc">Any knowledge base — curriculum standards, product docs, clinical guidelines — is parsed into semantic triples capturing subject–relation–attribute structure.</div>
+              </div>
+            </div>
+            <div class="ks-connector"></div>
+            <div class="ks-step">
+              <div class="ks-step__num">2</div>
+              <div>
+                <div class="ks-step__title">Semantic Differentiation</div>
+                <div class="ks-step__desc">Embedding models classify which facts are distinctive vs. shared, enabling contrast-based generation that creates genuinely challenging, non-trivial questions.</div>
+              </div>
+            </div>
+            <div class="ks-connector"></div>
+            <div class="ks-step">
+              <div class="ks-step__num">3</div>
+              <div>
+                <div class="ks-step__title">Validated Output</div>
+                <div class="ks-step__desc">Each generated item is scored against a symbolic validator, ensuring the answer is uniquely resolvable and the difficulty matches the requested level.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live mini-demo -->
+        <div class="fade-in-right">
+          <div class="example-demo">
+            <div class="example-demo__label">
+              <span class="example-demo__dot"></span>
+              Live Output · Difficulty: Medium
+            </div>
+            <div class="example-demo__riddle">
+              <div class="example-demo__clue">I <strong>convert light energy into chemical energy</strong>,</div>
+              <div class="example-demo__clue">I happen inside <strong>chloroplasts</strong>,</div>
+              <div class="example-demo__clue">I produce <strong>oxygen and glucose</strong> —</div>
+              <div class="example-demo__clue" style="opacity:0.6;">but I am not cellular respiration.</div>
+              <div class="example-demo__question">What process am I?</div>
+            </div>
+            <div class="example-demo__answer">
+              <div class="example-demo__answer-row">
+                <span class="example-demo__answer-label">Answer</span>
+                <span class="example-demo__answer-val">Photosynthesis</span>
+                <span class="example-demo__check">✓</span>
+              </div>
+              <div class="example-demo__answer-row">
+                <span class="example-demo__answer-label">Confidence</span>
+                <div class="example-demo__bar"><div class="example-demo__bar-fill" style="width:91%"></div></div>
+                <span class="example-demo__pct">91%</span>
+              </div>
+              <div class="example-demo__answer-row">
+                <span class="example-demo__answer-label">Mode</span>
+                <span class="example-demo__tag">V2 · Contrast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA — once, at the bottom ====== -->
+  <section class="section cta-section" id="cta">
+    <div class="container">
+      <div class="fade-in">
+        <div class="section__label" style="justify-content:center; color:var(--blue-400);">Ready to Automate</div>
+        <h2 class="cta-section__title">Deploy Intelligent Assessments<br><span class="accent">Across Your Organization</span></h2>
+        <p class="cta-section__desc">
+          AdvaitAI's RiddleQuest is production-ready — open source, peer-reviewed, and built for scale.
+          Start generating in minutes.
+        </p>
+        <div class="cta-section__actions">
+          <a href="sandbox.html" class="btn btn--primary btn--lg">
+            Launch iGuide Demo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="publications.html" class="btn btn--secondary btn--lg" style="color:var(--gray-300); border-color:rgba(255,255,255,0.15);">
+            Read the Research
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__brand-name">🧩 RiddleQuest</div>
+          <p class="footer__brand-desc">An AdvaitAI product — Aligned AI Automation for intelligent knowledge delivery. Open source, peer-reviewed, production-ready.</p>
+        </div>
+        <div class="footer__group">
+          <div class="footer__heading">Platform</div>
+          <a href="use-cases.html" class="footer__link">Use Cases</a>
+          <a href="benchmark.html" class="footer__link">Benchmark</a>
+          <a href="sandbox.html" class="footer__link">iGuide Demo</a>
+          <a href="publications.html" class="footer__link">Publications</a>
+        </div>
+        <div class="footer__group">
+          <div class="footer__heading">Company</div>
+          <a href="https://www.advaita1.com" target="_blank" rel="noopener" class="footer__link">AdvaitAI</a>
+          <a href="https://github.com/niharikasriparasa" target="_blank" rel="noopener" class="footer__link">Niharika Sri Parasa</a>
+        </div>
+        <div class="footer__group">
+          <div class="footer__heading">Open Source</div>
+          <a href="https://github.com/niharikasriparasa/RiddleQuest" target="_blank" rel="noopener" class="footer__link">GitHub Repository</a>
+          <a href="https://github.com/niharikasriparasa/RiddleQuest/blob/main/LICENSE" target="_blank" rel="noopener" class="footer__link">AGPL-3.0 License</a>
+          <a href="publications.html" class="footer__link">ACL 2022 Paper</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2024 RiddleQuest — An AdvaitAI Product</span>
+        <span>Published at International Workshop on Educational NLP, ACL 2022</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+  // ─── Hero Pipeline Animation ────────────────────────────
+  (function() {
+    const stages = [
+      {
+        name: 'Knowledge Ingestion', badge: 'Step 1 / 4',
+        items: { concept: 'Photosynthesis', facts: '8 key triples', status: '✓ Extracted' },
+        output: '"Photosynthesis" → 8 structured facts ready'
+      },
+      {
+        name: 'Semantic Mapping', badge: 'Step 2 / 4',
+        items: { concept: 'embedding: 0.87 cosine', facts: 'Topic vs. common props', status: '✓ Classified' },
+        output: '5 topic-markers · 3 shared properties'
+      },
+      {
+        name: 'Intelligent Generation', badge: 'Step 3 / 4',
+        items: { concept: 'Mode: V2 Contrast', facts: '3 positive clues', status: '✓ Generated' },
+        output: '"I convert light energy… What am I?"'
+      },
+      {
+        name: 'Quality Validation', badge: 'Step 4 / 4',
+        items: { concept: 'Answer: Photosynthesis', facts: 'Confidence: 91%', status: '✓ Validated' },
+        output: 'Assessment ready for deployment'
+      }
+    ];
+
+    let current = 0;
+    const panelStage = document.getElementById('pipeline-panel-stage');
+    const panelBadge = document.getElementById('pipeline-panel-badge');
+    const ppConcept = document.getElementById('pp-concept');
+    const ppFacts = document.getElementById('pp-facts');
+    const ppStatus = document.getElementById('pp-status');
+    const progress = document.getElementById('pipeline-progress');
+    const hpsEls = [1,2,3,4].map(i => document.getElementById('hps-' + i));
+    const lineEls = [1,2,3].map(i => document.getElementById('hps-line-' + i));
+    const output = document.getElementById('hps-output');
+
+    function activate(idx) {
+      // Hero pipeline dots
+      hpsEls.forEach((el, i) => {
+        if (!el) return;
+        el.className = 'hps ' + (i < idx ? 'hps--done' : i === idx ? 'hps--active' : 'hps--idle');
+      });
+      lineEls.forEach((el, i) => {
+        if (!el) return;
+        el.style.transform = i < idx ? 'scaleX(1)' : 'scaleX(0)';
+      });
+      const s = stages[idx];
+      if (panelStage) panelStage.textContent = s.name;
+      if (panelBadge) panelBadge.textContent = s.badge;
+      if (ppConcept) ppConcept.textContent = s.items.concept;
+      if (ppFacts) ppFacts.textContent = s.items.facts;
+      if (ppStatus) ppStatus.textContent = s.items.status;
+      if (progress) progress.style.width = ((idx + 1) / 4 * 100) + '%';
+      if (output) output.innerHTML = '<span style="color:var(--blue-400)">→</span> ' + s.output;
+    }
+
+    activate(0);
+    setInterval(() => {
+      current = (current + 1) % 4;
+      activate(current);
+    }, 2200);
+  })();
+
+  // ─── Main Pipeline Animation ────────────────────────────
+  (function() {
+    const stages = document.querySelectorAll('.ps-stage');
+    const fills = [1,2,3].map(i => document.getElementById('ps-fill-' + i));
+    const panelStage = document.getElementById('pipeline-panel-stage');
+    const panelBadge = document.getElementById('pipeline-panel-badge');
+    const ppConcept = document.getElementById('pp-concept');
+    const ppFacts = document.getElementById('pp-facts');
+    const ppStatus = document.getElementById('pp-status');
+    const progress = document.getElementById('pipeline-progress');
+
+    const stageData = [
+      { name: 'Knowledge Ingestion', badge: 'Step 1 / 4', concept: 'Photosynthesis', facts: '8 key triples', status: '✓ Extracted' },
+      { name: 'Semantic Mapping', badge: 'Step 2 / 4', concept: 'Embedding: 0.87', facts: 'Classified by type', status: '✓ Mapped' },
+      { name: 'Intelligent Generation', badge: 'Step 3 / 4', concept: 'Mode: V2 Contrast', facts: '3 riddle clues', status: '✓ Generated' },
+      { name: 'Quality Validation', badge: 'Step 4 / 4', concept: 'Confidence: 91%', facts: 'Answer resolved', status: '✓ Validated' }
+    ];
+
+    let active = 0;
+    function tick() {
+      stages.forEach((s, i) => {
+        s.className = 'ps-stage ' + (i < active ? 'ps-stage--done' : i === active ? 'ps-stage--active' : 'ps-stage--idle');
+      });
+      fills.forEach((f, i) => {
+        if (f) f.style.transform = i < active ? 'scaleX(1)' : 'scaleX(0)';
+      });
+      const d = stageData[active];
+      if (panelStage) panelStage.textContent = d.name;
+      if (panelBadge) panelBadge.textContent = d.badge;
+      if (ppConcept) ppConcept.textContent = d.concept;
+      if (ppFacts) ppFacts.textContent = d.facts;
+      if (ppStatus) ppStatus.textContent = d.status;
+      if (progress) progress.style.width = ((active + 1) / 4 * 100) + '%';
+      active = (active + 1) % 4;
+    }
+
+    // Only starts when in view
+    const po = document.getElementById('pipeline-stages');
+    if (po) {
+      const obs = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          tick();
+          setInterval(tick, 2000);
+          obs.disconnect();
+        }
+      }, { threshold: 0.3 });
+      obs.observe(po);
+    }
+  })();
+  </script>
+</body>
+</html>
